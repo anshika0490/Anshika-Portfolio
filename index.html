@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anshika Portfolio</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #07111f;
+            color: white;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 12px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(7, 17, 31, 0.95);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 16px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            min-height: 55vh;
+            padding: 90px 8% 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+        }
+
+        .hero-text span {
+            color: #38bdf8;
+        }
+
+        .hero-text h2 {
+            font-size: 27px;
+            margin: 10px 0;
+            color: #a855f7;
+        }
+
+        .hero-text p {
+            line-height: 1.6;
+            color: #dbeafe;
+            max-width: 520px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 11px 24px;
+            background: linear-gradient(90deg, #a855f7, #38bdf8);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .social a {
+            display: inline-flex;
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 7px 0 0;
+            border-radius: 50%;
+            background: #111827;
+            color: white;
+            text-decoration: none;
+            border: 1px solid #334155;
+        }
+
+        .social a:hover {
+            background: #38bdf8;
+        }
+
+        .photo {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            padding: 7px;
+            background: linear-gradient(135deg, #a855f7, #38bdf8);
+            animation: glow 2s infinite alternate;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 18px #38bdf8;
+            }
+
+            to {
+                box-shadow: 0 0 45px #a855f7;
+            }
+        }
+
+        section {
+            padding: 25px 8%;
+        }
+
+        #about {
+            padding-top: 10px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .title span {
+            color: #38bdf8;
+        }
+
+        .about-box,
+        .card,
+        .contact-box form {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .about-box p {
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+        }
+
+        .card h3 {
+            color: #38bdf8;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #dbeafe;
+            line-height: 1.5;
+        }
+
+        .progress {
+            height: 7px;
+            background: #1e293b;
+            border-radius: 20px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .progress div {
+            height: 100%;
+            background: linear-gradient(90deg, #a855f7, #38bdf8);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 135px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            transition: 0.4s;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .contact-box form {
+            max-width: 550px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input,
+        textarea {
+            padding: 12px;
+            border: none;
+            outline: none;
+            border-radius: 9px;
+        }
+
+        textarea {
+            height: 90px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #a855f7, #38bdf8);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            background: #020617;
+            color: #cbd5e1;
+        }
+
+        @media(max-width:768px) {
+            header {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            nav a {
+                margin: 5px;
+                display: inline-block;
+                font-size: 14px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 130px;
+            }
+
+            .hero-text h1 {
+                font-size: 38px;
+            }
+
+            .hero-text h2 {
+                font-size: 24px;
+            }
+
+            .photo {
+                width: 230px;
+                height: 230px;
+            }
+
+            section {
+                padding: 35px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Anshika</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>Hello, I'm <span>Anshika</span></h1>
+            <h2>I am <span id="typing"></span></h2>
+            <p>
+                I am a Web Developer Intern. I create attractive, responsive and
+                user-friendly websites using HTML, CSS and JavaScript.Web Developer Intern | Frontend Enthusiast |
+                Problem Solver | Passionate About Creating Beautiful User Experiences
+            </p>
+
+            <div class="social">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
+
+        <div class="photo">
+            <img src="anshika.jpeg.jpeg" alt="Anshika Photo">
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="title">About <span>Me</span></h2>
+        <div class="about-box">
+            <p>
+
+                Hello! I'm Anshika Srivastava, a passionate Web Developer Intern dedicated to building responsive and
+                engaging web experiences. I enjoy transforming creative ideas into functional websites using HTML, CSS,
+                JavaScript, and modern web technologies. Currently, I am expanding my skills in Full Stack Development
+                through real-world projects and continuous learning. My aim is to create impactful digital solutions
+                while growing as a professional developer.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="title">My <span>Skills</span></h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>HTML</h3>
+                <p>Website structure</p>
+                <div class="progress">
+                    <div style="width:90%"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>CSS</h3>
+                <p>Beautiful design</p>
+                <div class="progress">
+                    <div style="width:85%"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>JavaScript</h3>
+                <p>Interactive website</p>
+                <div class="progress">
+                    <div style="width:75%"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Node.js</h3>
+                <p>Backend development</p>
+                <div class="progress">
+                    <div style="width:65%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="title">My <span>Projects</span></h2>
+
+        <div class="cards">
+            <div class="card project-card">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600">
+                <h3>Personal Portfolio</h3>
+                <p>Responsive portfolio website using HTML, CSS and JavaScript.</p>
+            </div>
+
+            <div class="card project-card">
+                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600">
+                <h3>Login System</h3>
+                <p>User login and registration page design.</p>
+            </div>
+
+            <div class="card project-card">
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600">
+                <h3>Internship Portal</h3>
+                <p>Internshala-like website using Node.js and MongoDB.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="title">Contact <span>Me</span></h2>
+
+        <div class="contact-box">
+            <form onsubmit="sendMessage(event)">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Anshika Srivastava | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        const words = ["Web Developer", "Frontend Developer", "Full Stack Learner"];
+        let i = 0;
+        let j = 0;
+        let isDeleting = false;
+
+        function typingEffect() {
+            let currentWord = words[i];
+            let typing = document.getElementById("typing");
+
+            if (isDeleting) {
+                typing.innerHTML = currentWord.substring(0, j--);
+            } else {
+                typing.innerHTML = currentWord.substring(0, j++);
+            }
+
+            if (j > currentWord.length) {
+                isDeleting = true;
+                setTimeout(typingEffect, 900);
+                return;
+            }
+
+            if (j < 0) {
+                isDeleting = false;
+                i = (i + 1) % words.length;
+            }
+
+            setTimeout(typingEffect, isDeleting ? 50 : 100);
+        }
+
+        typingEffect();
+
+        function sendMessage(event) {
+            event.preventDefault();
+            alert("Thank you! Your message has been sent.");
+        }
+    </script>
+
+</body>
+
+</html>
